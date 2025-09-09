@@ -1,0 +1,49 @@
+@model BibliotecaMongo.Models.Livro
+@{
+    ViewData["Title"] = "Adicionar Livro";
+}
+
+<h2>Adicionar Livro</h2>
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>Título</label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Ano de Publicação</label>
+        <input asp-for="AnoPublicacao" class="form-control" />
+        <span asp-validation-for="AnoPublicacao" class="text-danger"></span>
+    </div>
+
+    <h4>Autores</h4>
+    <div id="autores-list">
+        <div class="autor-item">
+            <input name="Autores[0].Nome" placeholder="Nome do Autor" class="form-control" />
+            <input name="Autores[0].Nacionalidade" placeholder="Nacionalidade" class="form-control" />
+        </div>
+    </div>
+    <button type="button" onclick="addAutor()">Adicionar Autor</button>
+
+    <br /><br />
+    <button type="submit">Salvar</button> |
+    <a asp-action="Index">Voltar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        let autorIndex = 1;
+        function addAutor() {
+            const div = document.createElement("div");
+            div.classList.add("autor-item");
+            div.innerHTML = `
+                <input name="Autores[${autorIndex}].Nome" placeholder="Nome do Autor" class="form-control" />
+                <input name="Autores[${autorIndex}].Nacionalidade" placeholder="Nacionalidade" class="form-control" />`;
+            document.getElementById("autores-list").appendChild(div);
+            autorIndex++;
+        }
+    </script>
+}

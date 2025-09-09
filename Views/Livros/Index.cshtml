@@ -1,0 +1,42 @@
+@model IEnumerable<BibliotecaMongo.Models.Livro>
+@{
+    ViewData["Title"] = "Livros";
+}
+<h2>Livros</h2>
+<a asp-action="CreateView" class="btn btn-primary">Novo Livro</a>
+<form method="get">
+    <input type="text" name="search" placeholder="Buscar por título ou autor" />
+    <button type="submit">Buscar</button>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Ano</th>
+            <th>Autores</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Titulo</td>
+            <td>@item.AnoPublicacao</td>
+            <td>
+                <ul>
+                @foreach (var autor in item.Autores)
+                {
+                    <li>@autor.Nome (@autor.Nacionalidade)</li>
+                }
+                </ul>
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

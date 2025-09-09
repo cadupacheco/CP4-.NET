@@ -1,0 +1,14 @@
+@model BibliotecaMongo.Models.Livro
+@{
+    ViewData["Title"] = "Excluir Livro";
+}
+
+<h2>Excluir Livro</h2>
+
+<p>Tem certeza que deseja excluir o livro <strong>@Model.Titulo</strong>?</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Excluir</button> |
+    <a asp-action="Index">Cancelar</a>
+</form>

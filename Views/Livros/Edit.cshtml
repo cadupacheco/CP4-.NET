@@ -1,0 +1,54 @@
+@model BibliotecaMongo.Models.Livro
+@{
+    ViewData["Title"] = "Editar Livro";
+}
+
+<h2>Editar Livro</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>Título</label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Ano de Publicação</label>
+        <input asp-for="AnoPublicacao" class="form-control" />
+        <span asp-validation-for="AnoPublicacao" class="text-danger"></span>
+    </div>
+
+    <h4>Autores</h4>
+    <div id="autores-list">
+        @for (int i = 0; i < Model.Autores.Count; i++)
+        {
+        <div class="autor-item">
+            <input name="Autores[@i].Nome" value="@Model.Autores[i].Nome" placeholder="Nome do Autor" class="form-control" />
+            <input name="Autores[@i].Nacionalidade" value="@Model.Autores[i].Nacionalidade" placeholder="Nacionalidade" class="form-control" />
+        </div>
+        }
+    </div>
+    <button type="button" onclick="addAutor()">Adicionar Autor</button>
+
+    <br /><br />
+    <button type="submit">Salvar</button> |
+    <a asp-action="Index">Voltar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        let autorIndex = @Model.Autores.Count;
+        function addAutor() {
+            const div = document.createElement("div");
+            div.classList.add("autor-item");
+            div.innerHTML = `
+                <input name="Autores[${autorIndex}].Nome" placeholder="Nome do Autor" class="form-control" />
+                <input name="Autores[${autorIndex}].Nacionalidade" placeholder="Nacionalidade" class="form-control" />`;
+            document.getElementById("autores-list").appendChild(div);
+            autorIndex++;
+        }
+    </script>
+}

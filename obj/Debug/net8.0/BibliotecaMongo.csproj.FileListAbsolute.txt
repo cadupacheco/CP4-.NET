@@ -1,0 +1,10 @@
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.csproj.AssemblyReference.cache
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.AssemblyInfoInputs.cache
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.AssemblyInfo.cs
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.csproj.CoreCompileInputs.cache
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.RazorAssemblyInfo.cache
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.RazorAssemblyInfo.cs
+C:\Users\cadup\Downloads\BibliotecaMongo\BibliotecaMongo\obj\Debug\net8.0\BibliotecaMongo.sourcelink.json
